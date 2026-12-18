@@ -1,10 +1,35 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+const deadlines = [
+  {
+    when: "14 days before",
+    title: "Complete medical requirements",
+    detail:
+      "Submit in WINGS by the 1630 CT cutoff. Also submit any religious accommodation requests.",
+  },
+  {
+    when: "10 days before",
+    title: "Finish pre-course assignments",
+    detail: "Complete assignments in WINGS and review the testable material.",
+  },
+  {
+    when: "1 day before",
+    title: "Arrive in the local area",
+    detail: "Be in the Montgomery, Alabama area by 11:59 pm.",
+  },
+  {
+    when: "Class start",
+    title: "Report for your first day",
+    detail:
+      "0700\u20130730. Check your welcome email for your final instructions.",
+  },
+];
+
 export const metadata: Metadata = {
   title: "Reporting Instructions",
   description:
-    "Air Force OTS Day 1 reporting instructions: arrival window, base access, grooming standards, required attire, prohibited items, and the campus map.",
+    "Air Force OTS reporting instructions: pre-arrival deadlines, Day 1 arrival window, base access, grooming standards, required attire, prohibited items, and the campus map.",
   alternates: { canonical: "/reporting" },
   openGraph: {
     title: "OTS Reporting Instructions — Air Force Officer Training School",
@@ -43,6 +68,41 @@ export default function ReportingPage() {
       </div>
 
       <div className="space-y-6">
+        {/* Key deadlines */}
+        <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+            <h2 className="font-display text-lg font-semibold uppercase tracking-wide">
+              Before you arrive
+            </h2>
+            <span className="text-xs text-slate-500">Counted from class start</span>
+          </div>
+          <ol>
+            {deadlines.map((d, index) => (
+              <li key={d.title} className="relative flex gap-4 pb-6 last:pb-0">
+                <div className="flex flex-col items-center">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#007AFF] text-xs font-semibold text-white">
+                    {index + 1}
+                  </span>
+                  {index < deadlines.length - 1 && (
+                    <span className="mt-2 h-full w-px bg-slate-200" />
+                  )}
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#007AFF]">
+                    {d.when}
+                  </p>
+                  <h3 className="mt-1 text-sm font-semibold text-slate-900">
+                    {d.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    {d.detail}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {/* Prior to in-processing */}
         <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
           <h2 className="font-display text-lg font-semibold uppercase tracking-wide mb-3">
@@ -247,6 +307,24 @@ export default function ReportingPage() {
             className="w-full h-auto rounded-lg border border-slate-200"
           />
         </section>
+
+        {/* Official guide */}
+        <a
+          href="/OTS_Orientation_Guide_CAO_27-Mar-2026.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 hover:bg-slate-50"
+        >
+          <div>
+            <p className="text-sm font-semibold text-slate-900">
+              Official Orientation Guide
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              27 March 2026 edition · PDF
+            </p>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </main>
   );

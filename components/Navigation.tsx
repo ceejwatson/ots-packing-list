@@ -6,7 +6,6 @@ import { usePlan } from './PlanProvider';
 import { readiness } from '@/lib/progress';
 const links = [
   { href: '/', label: 'Checklist', path: 'M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2' },
-  { href: '/dashboard', label: 'Overview', path: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
   { href: '/reporting', label: 'Reporting', path: 'M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z' },
   { href: '/faqs', label: 'FAQs', path: 'M8 9a4 4 0 0 1 8 0c0 3-4 2-4 5M12 17v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z' },
 ];
