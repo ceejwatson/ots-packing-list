@@ -17,7 +17,7 @@ A comprehensive packing list application for Officer Training School (OTS) candi
 
 ## Tech Stack
 
-See [the preparation update](docs/preparation-update.md) for progress migration, verification commands, and required stock-audit configuration.
+See [the preparation update](docs/preparation-update.md) for progress migration, verification commands, and stock-audit configuration, and [the dashboard guide](docs/dashboard.md) for analytics.
 
 - **Frontend**: Next.js 15 with TypeScript
 - **Styling**: Tailwind CSS

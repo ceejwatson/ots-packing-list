@@ -1,14 +1,16 @@
 import { timingSafeEqual } from 'node:crypto';
+import { adminKey } from './admin-auth';
+import { storeConfig } from './store';
 
 // Shared Redis gate: a single atomic lease across all serverless instances.
 // Missing or unavailable configuration disables audits rather than bypassing limits.
 export async function authorizeAudit(key: string | null): Promise<0 | 401 | 429 | 503> {
-  const secret = process.env.AUDIT_API_SECRET;
+  const secret = process.env.AUDIT_API_SECRET || adminKey();
   if (!secret) return 503;
   const supplied = Buffer.from(key ?? ''); const expected = Buffer.from(secret);
   if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return 401;
-  const url = process.env.AUDIT_REDIS_REST_URL;
-  const token = process.env.AUDIT_REDIS_REST_TOKEN;
+  const url = process.env.AUDIT_REDIS_REST_URL || storeConfig()?.url;
+  const token = process.env.AUDIT_REDIS_REST_TOKEN || storeConfig()?.token;
   if (!url || !token) return 503;
   try {
     const response = await fetch(url, {
