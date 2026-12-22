@@ -26,8 +26,8 @@ export default function PackingItemCard({ item, excluded, ready, onChange }: {
       {excluded && <button disabled={!ready} onClick={() => onChange(item.id, 'not_applicable')} className="mt-2 min-h-11 rounded-full bg-[#007AFF] px-4 text-[13px] font-semibold text-white">Include item</button>}
     </div>
     <div className="flex w-14 shrink-0 flex-col items-center self-start">
-      {url ? <a href={url} target="_blank" rel="noopener noreferrer sponsored" aria-label={`View ${item.item_name} on Amazon`}>{image}</a> : image}
-      {url ? <a href={url} target="_blank" rel="noopener noreferrer sponsored" aria-label={`Buy ${item.item_name} on Amazon`} className="flex min-h-8 items-center text-xs font-medium text-[#007AFF]">Amazon</a> : item.aafes_only ? <span className="flex min-h-8 items-center text-xs text-slate-500">AAFES</span> : null}
+      {url ? <a href={url} target="_blank" rel="noopener noreferrer sponsored" data-amazon-item={item.id} aria-label={`View ${item.item_name} on Amazon`}>{image}</a> : image}
+      {url ? <a href={url} target="_blank" rel="noopener noreferrer sponsored" data-amazon-item={item.id} aria-label={`Buy ${item.item_name} on Amazon`} className="flex min-h-8 items-center text-xs font-medium text-[#007AFF]">Amazon</a> : item.aafes_only ? <span className="flex min-h-8 items-center text-xs text-slate-500">AAFES</span> : null}
     </div>
   </article>;
 }

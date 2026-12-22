@@ -3,6 +3,7 @@ import { Barlow_Condensed, Public_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import Nav from "@/components/Navigation";
 import PlanProvider from "@/components/PlanProvider";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
@@ -105,6 +106,7 @@ export default function RootLayout({
         <SiteFooter />
         </PlanProvider>
         <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
