@@ -20,7 +20,7 @@ function items(...ids: string[]): string[] {
 const LIST = '/what-to-bring', HOME = '/', FAQ = '/faqs', REPORT = '/reporting', PRINT = '/print';
 
 export const batches: Batch[] = [{
-  start: null,
+  start: '2026-12-23',
   pins: [
     { id: 'full-packing-list', kicker: 'Air Force OTS', title: 'The complete OTS packing list', page: HOME,
       lines: ['Required documents', 'Required gear and uniforms', 'Recommended extras', "Men's and women's items", 'Check items off as you pack'],
