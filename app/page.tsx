@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ChecklistClient from "@/components/PackingChecklist";
 import { faqs } from "@/lib/faqs-data";
 import { defaultOTSPackingList } from "@/lib/packing-list-data";
@@ -56,6 +57,10 @@ export default function ChecklistPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <ChecklistClient />
+      <p className="mt-6 px-1 text-sm text-slate-600">
+        Going to Warrant Officer Training School?{" "}
+        <Link href="/warrant-officer" className="font-semibold text-blue-800">Use the Air Force warrant officer packing list</Link>.
+      </p>
     </main>
   );
 }

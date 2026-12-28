@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import WotsChecklist from "@/components/WotsChecklist";
-import { wotsItems } from "@/lib/wots-data";
+import PrintButton from "@/components/PrintButton";
+import { wotsFaqs, wotsItems, wotsSources } from "@/lib/wots-data";
 
 const url = "https://otspackinglist.com/warrant-officer";
-const title = "Air Force Warrant Officer Packing List: WOTS Checklist (2026)";
+const title = "WOTS Packing List 2026: Air Force Warrant Officer Checklist";
 const description =
-  "Air Force Warrant Officer Training School (WOTS) packing list for Maxwell AFB: documents, uniforms, PT gear and hygiene items, with minimum and recommended quantities from the class 27-01 order.";
-const order = "https://www.afaccessionscenter.af.mil/Portals/78/WOTS/WOTS2701%20EXORD.pdf";
-const guide = "https://www.afaccessionscenter.af.mil/Portals/78/WOTS/Documents/WOTS%20Reporting%20Guide%20-%20Oct%202025.pdf";
+  "What to bring to Air Force Warrant Officer Training School (WOTS): free checklist of documents, uniforms, PT gear and quantities, plus official guides.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/warrant-officer" },
-  openGraph: { title, description, url: "/warrant-officer" },
+  openGraph: { type: "website", siteName: "OTS Packing List", locale: "en_US", title, description, url: "/warrant-officer" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 const reporting = [
@@ -42,21 +42,47 @@ export default function WarrantOfficerPage() {
         { "@type": "ListItem", position: 2, name: "Warrant Officer", item: url },
       ],
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: wotsFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
   ];
 
   return (
     <main id="main-content" className="max-w-3xl mx-auto px-3 sm:px-6 py-4 sm:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <h1 className="text-[32px] font-bold leading-9 tracking-tight text-slate-900">Warrant Officer packing list</h1>
+      <h1 className="text-[32px] font-bold leading-9 tracking-tight text-slate-900">Air Force Warrant Officer packing list (WOTS)</h1>
       <p className="mt-2 text-[15px] leading-6 text-slate-600">
-        What to bring to Air Force Warrant Officer Training School (WOTS) at Maxwell AFB, Alabama. Going to
+        What to bring to Warrant Officer Training School at Maxwell AFB, Alabama. Check items off as you pack
+        and your progress saves on this device. Going to
         Officer Training School instead? <Link href="/" className="font-semibold text-blue-800">Use the OTS checklist</Link>.
       </p>
       <p className="mb-5 mt-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-        Based on the <a href={order} target="_blank" rel="noopener noreferrer" className="font-semibold underline">class 27-01 order</a> (4 June 2026)
-        and the <a href={guide} target="_blank" rel="noopener noreferrer" className="font-semibold underline">October 2025 Reporting Guide</a>.
-        WOTS can change the list for each class, so check it against your own class order before you pack.
+        Based on the class 27-01 order (4 June 2026) and the October 2025 Reporting Guide. WOTS can change the list
+        for each class, so check it against your own class order before you pack.
       </p>
+
+      <section className="mb-5" aria-labelledby="guides-heading">
+        <h2 id="guides-heading" className="px-1 text-xl font-bold tracking-tight text-slate-900">Official WOTS guides</h2>
+        <ul className="surface mt-2 divide-y divide-slate-100">
+          {wotsSources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-between gap-4 px-4 py-3 hover:bg-slate-50">
+                <span>
+                  <span className="block text-[15px] font-semibold text-blue-800">{s.title}</span>
+                  <span className="mt-0.5 block text-[13px] leading-5 text-slate-500">{s.detail}</span>
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <WotsChecklist />
 
@@ -71,6 +97,19 @@ export default function WarrantOfficerPage() {
           ))}
         </dl>
       </section>
+      <section className="mt-8" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="px-1 text-xl font-bold tracking-tight text-slate-900">Warrant officer training FAQs</h2>
+        <div className="surface mt-2 divide-y divide-slate-100 px-4">
+          {wotsFaqs.map((f) => (
+            <div key={f.question} className="py-3">
+              <h3 className="text-[15px] font-medium text-slate-900">{f.question}</h3>
+              <p className="mt-0.5 text-[13px] leading-5 text-slate-500">{f.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mt-6 print:hidden"><PrintButton /></div>
       <p className="mt-6 px-1 text-xs leading-5 text-slate-500">
         This list is for the Air Force. Army warrant officer candidates attend a different school (WOCS) with its own list.
         Independent resource, not an official Department of the Air Force site.

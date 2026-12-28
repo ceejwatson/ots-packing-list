@@ -97,6 +97,7 @@ export default function WhatToBringPage() {
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <Link href="/reporting" className="surface p-4 text-sm font-semibold text-blue-800 hover:bg-slate-50">Day 1 reporting instructions →</Link>
         <Link href="/faqs" className="surface p-4 text-sm font-semibold text-blue-800 hover:bg-slate-50">OTS FAQs →</Link>
+        <Link href="/warrant-officer" className="surface p-4 text-sm font-semibold text-blue-800 hover:bg-slate-50">Air Force Warrant Officer (WOTS) packing list →</Link>
       </div>
       <p className="mt-6 text-xs text-slate-500">
         Independent resource, not an official Department of the Air Force site. Your welcome email and the official guide always take priority.
