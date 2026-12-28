@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node scripts/test-progress.cjs && node scripts/test-analytics.cjs && node scripts/test-pins.cjs"
+    "test": "node scripts/test-progress.cjs && node scripts/test-analytics.cjs && node scripts/test-pins.cjs && node scripts/test-wots.cjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

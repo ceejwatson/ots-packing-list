@@ -1,6 +1,7 @@
 import { defaultOTSPackingList } from './packing-list-data';
+import { wotsItems } from './wots-data';
 
-export const publicPages = ['/', '/what-to-bring', '/reporting', '/faqs', '/print'];
+export const publicPages = ['/', '/what-to-bring', '/warrant-officer', '/reporting', '/faqs', '/print'];
 
 // Fixed list, so a stranger posting junk cannot invent channels.
 export const channels = ['pinterest', 'reddit', 'facebook', 'instagram', 'tiktok', 'youtube', 'x', 'linkedin', 'discord', 'google', 'bing', 'ai', 'newsletter', 'search', 'referral', 'direct'] as const;
@@ -8,7 +9,9 @@ export type Channel = typeof channels[number];
 
 export type SiteEvent = { event: 'page_view' | 'amazon_click'; page: string; channel: Channel; campaign?: string; item?: string };
 
-export const amazonItems = defaultOTSPackingList.filter(i => !i.aafes_only && (i.amazon_asin || i.amazon_search));
+// Items on both lists share an id, so the warrant officer list only adds the ones OTS lacks.
+const otsIds = new Set(defaultOTSPackingList.map(i => i.id));
+export const amazonItems = [...defaultOTSPackingList, ...wotsItems.filter(i => !otsIds.has(i.id))].filter(i => !i.aafes_only && (i.amazon_asin || i.amazon_search));
 const itemIds = new Set(amazonItems.map(i => i.id));
 export const campaignPattern = /^[a-z0-9_-]{1,40}$/;
 
