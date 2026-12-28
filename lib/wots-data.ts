@@ -3,7 +3,7 @@ import { defaultOTSPackingList, type PackingItem } from './packing-list-data';
 // Quantities follow Appendix 1 of Execution Order 27-01 (4 June 2026). Where the
 // October 2025 WOTS Reporting Guide differs, the newer order wins.
 export type WotsItem = Omit<PackingItem, 'is_packed'>;
-export type WotsGroup = { id: string; heading: string; intro: string; items: WotsItem[] };
+export type WotsGroup = { id: string; short: string; heading: string; intro: string; items: WotsItem[] };
 
 const otsItems = new Map(defaultOTSPackingList.map(i => [i.id, i]));
 
@@ -22,7 +22,7 @@ const range = (min: number, max: number, more = '') => `Min: ${min}, Recommended
 
 export const wotsGroups: WotsGroup[] = [
   {
-    id: 'documents', heading: 'Required documents', intro: 'The Reporting Guide also asks you to upload these to the WOTS SharePoint folder.',
+    id: 'documents', short: 'Documents', heading: 'Required documents', intro: 'The Reporting Guide also asks you to upload these to the WOTS SharePoint folder.',
     items: [
       doc('orders', 'Copy of orders', 'Include amendments if you have any'),
       doc('cac', 'Common Access Card (CAC)', 'Must stay current through graduation'),
@@ -35,7 +35,7 @@ export const wotsGroups: WotsGroup[] = [
     ],
   },
   {
-    id: 'utility-uniform', heading: 'Utility uniform (OCP)', intro: 'No rank, unit, morale or MAJCOM patches.',
+    id: 'utility-uniform', short: 'OCP uniform', heading: 'Utility uniform (OCP)', intro: 'No rank, unit, morale or MAJCOM patches.',
     items: [
       shared('coyote-brown-boots', 1, range(1, 2)),
       shared('ocp-pants', 2, range(2, 4)),
@@ -53,14 +53,14 @@ export const wotsGroups: WotsGroup[] = [
     ],
   },
   {
-    id: 'winter', heading: 'Required for October–March classes', intro: 'Bring these if any of your training dates fall between October and March. They are not counted in your progress.',
+    id: 'winter', short: 'Winter', heading: 'Required for October–March classes', intro: 'Bring these if any of your training dates fall between October and March. They are not counted in your progress.',
     items: [
       shared('ocp-fleece-jacket', 1, 'Coyote brown', maybe),
       shared('watch-cap', 1, range(1, 2, 'Black or coyote brown'), maybe),
     ],
   },
   {
-    id: 'pt-gear', heading: 'Physical training gear', intro: 'Expect physical training six days a week.',
+    id: 'pt-gear', short: 'PT gear', heading: 'Physical training gear', intro: 'Expect physical training six days a week.',
     items: [
       shared('running-shoes', 1, range(1, 2)),
       shared('pt-shorts', 3, range(3, 5, 'Air Force PTG')),
@@ -71,7 +71,7 @@ export const wotsGroups: WotsGroup[] = [
     ],
   },
   {
-    id: 'service-uniform', heading: 'Service uniform', intro: 'Get alterations done before you leave. The Reporting Guide warns of a five-week turnaround at Maxwell.',
+    id: 'service-uniform', short: 'Service uniform', heading: 'Service uniform', intro: 'Get alterations done before you leave. The Reporting Guide warns of a five-week turnaround at Maxwell.',
     items: [
       shared('black-dress-oxford-shoes', 1, 'Plain toe. High heels are not authorized'),
       shared('officer-service-coat', 1, 'Dark braid and epaulets attached'),
@@ -92,7 +92,7 @@ export const wotsGroups: WotsGroup[] = [
     ],
   },
   {
-    id: 'hygiene', heading: 'Personal and hygiene items', intro: 'Bring a 60-day supply of toiletries. The Reporting Guide says options on base are limited.',
+    id: 'hygiene', short: 'Hygiene', heading: 'Personal and hygiene items', intro: 'Bring a 60-day supply of toiletries. The Reporting Guide says options on base are limited.',
     items: [
       own('toothbrush', 'Toothbrush and toothpaste', 1, 'Nonelectric toothbrush', { amazon_search: 'manual toothbrush and toothpaste set' }),
       shared('shampoo-and-conditioner', 1),
@@ -113,7 +113,7 @@ export const wotsGroups: WotsGroup[] = [
     ],
   },
   {
-    id: 'additional', heading: 'Additional items', intro: 'WOTS notes that this supply list can change.',
+    id: 'additional', short: 'Additional', heading: 'Additional items', intro: 'WOTS notes that this supply list can change.',
     items: [
       own('cash', 'Cash', 1, '$100'),
       shared('laptop', 1, 'A personal device is recommended. Many government laptops block commercial Wi-Fi and video calls'),
@@ -127,7 +127,7 @@ export const wotsGroups: WotsGroup[] = [
     ],
   },
   {
-    id: 'if-needed', heading: 'Optional or if it applies to you', intro: 'These are not counted in your progress.',
+    id: 'if-needed', short: 'Optional', heading: 'Optional or if it applies to you', intro: 'These are not counted in your progress.',
     items: [
       own('dd-1172-2', 'DD Form 1172-2', 1, 'If applicable', maybe),
       own('shaving-waiver', 'Shaving waiver', 1, 'If applicable', maybe),
@@ -143,6 +143,24 @@ export const wotsGroups: WotsGroup[] = [
       shared('lightweight-blue-jacket', 1, 'In the October 2025 Reporting Guide but not in the newer class 27-01 order. Ask WOTS if you need it', maybe),
     ],
   },
+];
+
+export const wotsSources = [
+  { title: 'WOTS class 27-01 order', detail: 'PDF, 4 June 2026. The packing list is Appendix 1', url: 'https://www.afaccessionscenter.af.mil/Portals/78/WOTS/WOTS2701%20EXORD.pdf' },
+  { title: 'WOTS Reporting Guide', detail: 'PDF, October 2025. Travel, lodging, arrival and packing', url: 'https://www.afaccessionscenter.af.mil/Portals/78/WOTS/Documents/WOTS%20Reporting%20Guide%20-%20Oct%202025.pdf' },
+  { title: 'Official WOTS website', detail: 'Check here for a newer order for your class', url: 'https://www.afaccessionscenter.af.mil/Holm-Center/WOTS/' },
+];
+
+/** Every answer comes from the two documents above. */
+export const wotsFaqs = [
+  { question: 'What should I bring to Air Force Warrant Officer Training School?', answer: 'Bring your required documents, OCP uniforms, Air Force PT gear, service dress uniform, a 60-day supply of toiletries, a laptop, a combination lock and $100 in cash. The checklist above has the minimum and recommended quantity of each uniform item.' },
+  { question: 'How long is Air Force WOTS, and where is it?', answer: 'WOTS is an eight-week, in-residence course at Maxwell Air Force Base in Montgomery, Alabama.' },
+  { question: 'What do I wear on the first day of WOTS?', answer: 'Wear OCPs without rank or unit, morale or MAJCOM patches. You need the American flag patch, name tapes and US Air Force tapes. Report to Bldg 1430 at 0800 on Day of Training 1.' },
+  { question: 'Do I need a laptop for WOTS?', answer: 'You need a laptop or similar device that can run video calls and word processing. WOTS recommends a personal device, because many government laptops have restrictions that interfere with commercial Wi-Fi and video conferencing. A laptop is on the packing list.' },
+  { question: 'Can I wear a smart watch at WOTS?', answer: 'Yes. The packing list says smart watches are authorized.' },
+  { question: 'Can I buy uniforms after I arrive?', answer: 'Military Clothing Sales is available during the course, but you are still expected to report with serviceable uniform combinations. Get alterations done early: the Reporting Guide warns of a five-week turnaround at Maxwell.' },
+  { question: 'What is on the WOTS fitness assessment?', answer: 'The class 27-01 order lists waist-to-height ratio, push-ups, sit-ups and a 2.0 mile run. Expect an unofficial assessment within a week of arrival and another at the end of training, which you must pass. Alternate components are not offered.' },
+  { question: 'Is WOTS the same as Army WOCS or Air Force OTS?', answer: 'No. WOTS trains Air Force warrant officers. WOCS is the Army warrant officer school, and OTS is the Air Force Officer Training School. Each has its own packing list.' },
 ];
 
 export const wotsItems = wotsGroups.flatMap(g => g.items);

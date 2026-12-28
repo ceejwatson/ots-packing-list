@@ -20,6 +20,7 @@ function read(): Saved {
 export default function WotsChecklist() {
   const [saved, setSaved] = useState<Saved>({ section: 'All', packed: [] });
   const [ready, setReady] = useState(false);
+  const [unpackedOnly, setUnpackedOnly] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   useEffect(() => {
     const sync = () => { setSaved(read()); setReady(true); };
@@ -48,15 +49,20 @@ export default function WotsChecklist() {
         </div>
       </div>
     </section>
-    <div className="segmented mb-6 print:hidden" role="group" aria-label="Show items for">{sections.map(s => <button key={s.value} disabled={!ready} aria-pressed={saved.section === s.value} onClick={() => save({ ...saved, section: s.value })} className={saved.section === s.value ? 'selected' : ''}>{s.label}</button>)}</div>
+    <div className="segmented mb-3 print:hidden" role="group" aria-label="Show items for">{sections.map(s => <button key={s.value} disabled={!ready} aria-pressed={saved.section === s.value} onClick={() => save({ ...saved, section: s.value })} className={saved.section === s.value ? 'selected' : ''}>{s.label}</button>)}</div>
+    <label className="surface mb-3 flex min-h-11 items-center justify-between gap-3 px-4 text-[15px] text-slate-900 print:hidden"><span>Hide packed items</span><input type="checkbox" role="switch" className="ios-switch" checked={unpackedOnly} onChange={e => setUnpackedOnly(e.target.checked)} /></label>
+    <nav aria-label="Jump to a section" className="mb-6 flex flex-wrap gap-2 print:hidden">
+      {wotsGroups.map(g => { const items = g.items.filter(shown); return <a key={g.id} href={`#${g.id}`} className="flex min-h-11 items-center rounded-full bg-white px-3.5 text-[13px] font-semibold text-[#0062CC] ring-1 ring-slate-200 hover:bg-slate-50">{g.short}<span className="ml-1.5 font-normal text-slate-500">{items.filter(i => saved.packed.includes(i.id)).length}/{items.length}</span></a>; })}
+    </nav>
     <div className="space-y-7">
-      {wotsGroups.map(g => <section key={g.id} aria-labelledby={`${g.id}-heading`}>
+      {wotsGroups.map(g => { const items = g.items.filter(i => shown(i) && !(unpackedOnly && saved.packed.includes(i.id))); return <section key={g.id} id={g.id} aria-labelledby={`${g.id}-heading`} className="scroll-mt-4 sm:scroll-mt-44">
         <h2 id={`${g.id}-heading`} className="px-1 text-xl font-bold tracking-tight text-slate-900">{g.heading}</h2>
         <p className="mb-2 mt-0.5 px-1 text-[13px] leading-5 text-slate-500">{g.intro}</p>
         <div className="surface overflow-hidden divide-y divide-slate-100">
-          {g.items.filter(shown).map(i => <PackingItemCard key={i.id} item={{ ...i, is_packed: saved.packed.includes(i.id) }} excluded={false} ready={ready} onChange={toggle} />)}
+          {items.length === 0 && <p className="p-4 text-sm text-slate-500">Everything here is packed.</p>}
+          {items.map(i => <PackingItemCard key={i.id} item={{ ...i, is_packed: saved.packed.includes(i.id) }} excluded={false} ready={ready} onChange={toggle} />)}
         </div>
-      </section>)}
+      </section>; })}
     </div>
   </>;
 }

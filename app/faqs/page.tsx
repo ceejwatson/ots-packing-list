@@ -27,6 +27,7 @@ export default function FAQsPage() {
         <Link href="/reporting" className="surface p-4 text-sm font-semibold text-blue-800 hover:bg-slate-50">
           Day 1 reporting instructions →
         </Link>
+        <Link href="/warrant-officer" className="surface p-4 text-sm font-semibold text-blue-800 hover:bg-slate-50">Air Force Warrant Officer (WOTS) packing list →</Link>
       </div>
 
       <p className="mt-6 text-xs text-slate-500 text-center">
